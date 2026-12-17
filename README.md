@@ -4,6 +4,10 @@ A personal vulnerability tracker for developers handling security reviews. Recor
 
 ![Dashboard with fictional sample findings](docs/dashboard.png)
 
+## Dashboard
+
+The four cards and both Recharts visualizations summarize every finding in the signed-in account. Hover over a severity or status to see its share of all findings. Search, sorting and filters affect only the table and CSV export. See the [mobile view](docs/mobile.png).
+
 ## Run on Windows
 
 Install Node.js 24 LTS with npm and MongoDB Community Server 7 or later. Start the local MongoDB service. Open PowerShell in the extracted folder containing package.json.
@@ -44,4 +48,10 @@ Designed for local assessment with synthetic data. Owner is a text label. Accoun
 
 ## AI development experience
 
-OpenAI Codex assisted with the initial implementation, debugging and tests. Code0 activities are pending independent use in VS Code. Replace this paragraph with 3–5 verified entries before submission. See [the activity worksheet](docs/Code0.md).
+| Code0 activity in VS Code | Verification and outcome |
+| --- | --- |
+| Architecture and session review | The MongoDB test checked access between accounts. A refresh check confirmed the existing HttpOnly session worked, so credentials stayed out of localStorage. |
+| Chart planning and dependency selection | The plan was revised for React 19. The local dependency listing confirmed Recharts 2.15.4 and the build passed. |
+| Analytics component development | Code0 generated the chart component and partial integration. Review caught a missing React mount and incorrect tooltip denominator. The repaired dashboard displayed 2 of 12 Critical findings as 16.7%. |
+
+OpenAI Codex assisted with the base application, completed the interrupted integration and ran additional verification. See the [Code0 activity log and reproducible checks](docs/Code0.md).

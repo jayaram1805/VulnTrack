@@ -1,3 +1,4 @@
+import { summarize } from "./analytics.js";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -16,6 +17,10 @@ import {
 } from "lucide-react";
 import { levels, states, limits } from "../shared.js";
 import "./style.css";
+
+const AnalyticsDashboard = React.lazy(
+  () => import("./components/AnalyticsDashboard.jsx"),
+);
 
 async function api(path = "findings", method = "GET", body) {
   const r = await fetch("/api/" + path, {
@@ -234,24 +239,12 @@ function Dashboard({ data, run, error, busy, edit, item }) {
     visible.sort(
       (a, b) => levels.indexOf(a.severity) - levels.indexOf(b.severity),
     );
+  const summary = React.useMemo(() => summarize(rows), [rows]);
   const cards = [
-    ["Total findings", rows.length, Layers],
-    [
-      "Critical active",
-      rows.filter((r) => r.status !== "Resolved" && r.severity === "Critical")
-        .length,
-      TriangleAlert,
-    ],
-    [
-      "In progress",
-      rows.filter((r) => r.status === "In progress").length,
-      Clock3,
-    ],
-    [
-      "Resolved",
-      rows.filter((r) => r.status === "Resolved").length,
-      CircleCheck,
-    ],
+    ["Total findings", summary.total, Layers],
+    ["Critical active", summary.criticalActive, TriangleAlert],
+    ["In progress", summary.statuses["In progress"], Clock3],
+    ["Resolved", summary.statuses.Resolved, CircleCheck],
   ];
   return (
     <>
@@ -309,6 +302,9 @@ function Dashboard({ data, run, error, busy, edit, item }) {
           ))}
         </section>
         {!item && error}
+        <React.Suspense fallback={<p>Loading analytics…</p>}>
+          <AnalyticsDashboard summary={summary} />
+        </React.Suspense>
         <section className="panel">
           <div className="toolbar">
             <h2>
